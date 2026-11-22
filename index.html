@@ -410,6 +410,9 @@ html.hero-type-ready .hero-c{opacity:1;transform:none;}
 .cr-v a{transition:color .2s;}
 .cr-v a:hover{color:var(--white);}
 
+#support{padding:clamp(2rem,5vw,4rem) clamp(1.5rem,5vw,3.5rem);border-top:1px solid var(--line);}
+#support .co-sub{margin:1rem 0;}
+#support button,#support a{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;padding:.75rem 1rem;display:inline-block;}
 #legal{padding:3rem 3.5rem;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);}
 .legal-card{background:#060606;padding:1.5rem;color:rgba(240,237,232,.38);}
 .legal-card h3{font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(240,237,232,.68);margin-bottom:.9rem;font-weight:400;}
@@ -969,6 +972,13 @@ footer{padding:1.4rem 3.5rem;border-top:1px solid var(--line);display:grid;grid-
   </div>
 </section>
 
+<section id="support" aria-labelledby="support-title">
+  <h2 id="support-title" data-i18n="support_title">Support my work</h2>
+  <p class="co-sub" data-i18n="support_copy">If you enjoyed a piece, you can help me spend more time in the studio developing new choreography.</p>
+  <!-- Replace the disabled control with the live Stripe payment link before publishing. -->
+  <button type="button" disabled data-i18n="support_cta">Make a contribution</button>
+</section>
+
 <!-- LEGAL -->
 <section id="legal">
   <div class="legal-card">
@@ -989,6 +999,7 @@ footer{padding:1.4rem 3.5rem;border-top:1px solid var(--line);display:grid;grid-
   <span>© <span id="year">2026</span> Lester René</span>
   <span class="foot-links">
     <a href="https://www.instagram.com/lester.rene/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a href="#support" data-i18n="support_title">Support my work</a>
     <a href="#legal" data-i18n="footer_privacy">Privacy</a>
     <a href="#legal" data-i18n="footer_terms">Terms</a>
   </span>
@@ -1756,6 +1767,9 @@ const translations = {
     close: 'Close', watch_yt: 'Watch on YouTube',
     scroll: 'Scroll',
     footer_choreo: 'Choreographer · Oldenburg',
+    support_title: 'Support my work',
+    support_copy: 'If you enjoyed a piece, you can help me spend more time in the studio developing new choreography.',
+    support_cta: 'Make a contribution',
     footer_privacy: 'Privacy',
     footer_terms: 'Terms',
     legal_privacy_title: 'Privacy',
@@ -1873,6 +1887,9 @@ const translations = {
     close: 'Cerrar', watch_yt: 'Ver en YouTube',
     scroll: 'Scroll',
     footer_choreo: 'Coreógrafo · Oldenburg',
+    support_title: 'Apoya mi trabajo',
+    support_copy: 'Si te ha gustado una de mis piezas, puedes ayudarme a dedicar más tiempo en el estudio a crear nuevas coreografías.',
+    support_cta: 'Hacer una aportación',
     footer_privacy: 'Privacidad',
     footer_terms: 'Términos',
     legal_privacy_title: 'Privacidad',
@@ -1990,6 +2007,9 @@ const translations = {
     close: 'Schließen', watch_yt: 'Auf YouTube ansehen',
     scroll: 'Scroll',
     footer_choreo: 'Choreograf · Oldenburg',
+    support_title: 'Meine Arbeit unterstützen',
+    support_copy: 'Wenn dir eines meiner Stücke gefallen hat, kannst du mir mehr Zeit im Studio für neue Choreografien ermöglichen.',
+    support_cta: 'Einen Beitrag leisten',
     footer_privacy: 'Datenschutz',
     footer_terms: 'Bedingungen',
     legal_privacy_title: 'Datenschutz',
@@ -2107,6 +2127,9 @@ const translations = {
     close: 'Chiudi', watch_yt: 'Guarda su YouTube',
     scroll: 'Scorri',
     footer_choreo: 'Coreografo · Oldenburg',
+    support_title: 'Sostieni il mio lavoro',
+    support_copy: 'Se ti è piaciuto un mio spettacolo, puoi aiutarmi a dedicare più tempo in sala alla creazione di nuove coreografie.',
+    support_cta: 'Dai un contributo',
     footer_privacy: 'Privacy',
     footer_terms: 'Termini',
     legal_privacy_title: 'Privacy',
