@@ -410,9 +410,14 @@ html.hero-type-ready .hero-c{opacity:1;transform:none;}
 .cr-v a{transition:color .2s;}
 .cr-v a:hover{color:var(--white);}
 
-#support{padding:clamp(2rem,5vw,4rem) clamp(1.5rem,5vw,3.5rem);border-top:1px solid var(--line);}
-#support .co-sub{margin:1rem 0;}
-#support a{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;padding:.75rem 1rem;display:inline-block;}
+#support,#quantum-invite{padding:clamp(2rem,5vw,4rem) clamp(1.5rem,5vw,3.5rem);border-top:1px solid var(--line);}
+#support{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,5vw,5rem);align-items:center;}
+#support figure{margin:0;} #support img{display:block;width:100%;height:auto;} #support figcaption{margin-top:.5rem;font-size:.85rem;}
+#support h2,#quantum-invite h3{font-size:clamp(1.65rem,3vw,3rem);line-height:1.1;}
+#support p,#quantum-invite p{margin:1rem 0 1.4rem;max-width:52ch;line-height:1.55;}
+.rehearsal-link{display:inline-block;background:#f2efe9;color:#111;padding:.8rem 1.1rem;font-weight:600;text-decoration:none;}
+.rehearsal-link:hover,.rehearsal-link:focus-visible{text-decoration:underline;}
+@media(max-width:700px){#support{grid-template-columns:1fr;}}
 #legal{padding:3rem 3.5rem;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);}
 .legal-card{background:#060606;padding:1.5rem;color:rgba(240,237,232,.38);}
 .legal-card h3{font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(240,237,232,.68);margin-bottom:.9rem;font-weight:400;}
@@ -730,6 +735,11 @@ footer{padding:1.4rem 3.5rem;border-top:1px solid var(--line);display:grid;grid-
     </div>
   </div>
 
+  <aside id="quantum-invite" hidden tabindex="-1" aria-labelledby="quantum-invite-title">
+    <h3 id="quantum-invite-title" data-i18n="quantum_invite">Did you enjoy Quantum Leap?</h3>
+    <p data-i18n="quantum_invite_copy">My next piece is Tres Cuerpos. You can help bring the dancers together for the first rehearsals.</p>
+    <a class="rehearsal-link" href="https://buy.stripe.com/fZucMY7DB5xy5Yx07bffy00" data-i18n="support_cta">Support the first rehearsals</a>
+  </aside>
   <div class="work alt" data-work="lighthouse" data-vid="sfSVtK-gxGg" data-poster="https://img.youtube.com/vi/sfSVtK-gxGg/maxresdefault.jpg" data-title="From the Lighthouse" data-sub="BallettCompagnie Oldenburg · Debut · 2017">
     <div class="work-th">
       <div class="work-bg" data-bg="https://img.youtube.com/vi/sfSVtK-gxGg/maxresdefault.jpg"></div>
@@ -973,9 +983,10 @@ footer{padding:1.4rem 3.5rem;border-top:1px solid var(--line);display:grid;grid-
 </section>
 
 <section id="support" aria-labelledby="support-title">
-  <h2 id="support-title" data-i18n="support_title">Support my work</h2>
-  <p class="co-sub" data-i18n="support_copy">If you enjoyed a piece, you can help me spend more time in the studio developing new choreography.</p>
-  <a href="https://buy.stripe.com/fZucMY7DB5xy5Yx07bffy00" data-i18n="support_cta">Make a contribution</a>
+  <figure><img src="images/optimized/work-quantum.webp" alt="" loading="lazy"><figcaption>Quantum Leap · BallettCompagnie Oldenburg, 2019</figcaption></figure>
+  <div><h2 id="support-title" data-i18n="support_head">Help bring Tres Cuerpos into the studio</h2>
+  <p data-i18n="support_copy">In the first rehearsals for Tres Cuerpos, I want to try a simple idea with the dancers: when one person leaves a formation, how do the others find their balance again? Your contribution helps pay for that rehearsal time.</p>
+  <a class="rehearsal-link" href="https://buy.stripe.com/fZucMY7DB5xy5Yx07bffy00" data-i18n="support_cta">Support the first rehearsals</a></div>
 </section>
 
 <!-- LEGAL -->
@@ -1608,6 +1619,7 @@ mplaybtn.addEventListener('click',function(){
 
 function closeModal(){
   if(!modal.classList.contains('open')) return;
+  const showInvite = currentVideoId === document.querySelector('[data-work="quantum"]').dataset.vid;
   closeLightbox();
   modal.classList.remove('open');
   mframe.src='';
@@ -1616,6 +1628,12 @@ function closeModal(){
   if(marchive) marchive.innerHTML='';
   if(mgallery) mgallery.innerHTML='';
   currentGallery=[];
+  if(showInvite){
+    const invite=document.getElementById('quantum-invite');
+    invite.hidden=false;
+    invite.focus({preventScroll:true});
+    invite.scrollIntoView({block:'nearest'});
+  }
 }
 document.getElementById('mclose').addEventListener('click',closeModal);
 modal.addEventListener('click',function(e){if(e.target===this)closeModal();});
@@ -1767,8 +1785,11 @@ const translations = {
     scroll: 'Scroll',
     footer_choreo: 'Choreographer · Oldenburg',
     support_title: 'Support my work',
-    support_copy: 'If you enjoyed a piece, you can help me spend more time in the studio developing new choreography.',
-    support_cta: 'Make a contribution',
+    support_head: "Help bring Tres Cuerpos into the studio",
+    support_copy: "In the first rehearsals for Tres Cuerpos, I want to try a simple idea with the dancers: when one person leaves a formation, how do the others find their balance again? Your contribution helps pay for that rehearsal time.",
+    support_cta: "Support the first rehearsals",
+    quantum_invite: "Did you enjoy Quantum Leap?",
+    quantum_invite_copy: "My next piece is Tres Cuerpos. You can help bring the dancers together for the first rehearsals.",
     footer_privacy: 'Privacy',
     footer_terms: 'Terms',
     legal_privacy_title: 'Privacy',
@@ -1887,8 +1908,11 @@ const translations = {
     scroll: 'Scroll',
     footer_choreo: 'Coreógrafo · Oldenburg',
     support_title: 'Apoya mi trabajo',
-    support_copy: 'Si te ha gustado una de mis piezas, puedes ayudarme a dedicar más tiempo en el estudio a crear nuevas coreografías.',
-    support_cta: 'Hacer una aportación',
+    support_head: "Haz posibles los primeros ensayos de Tres Cuerpos",
+    support_copy: "En los primeros ensayos de Tres Cuerpos quiero probar algo con los bailarines: cuando alguien abandona una formación, ¿cómo recuperan los demás el equilibrio? Tu aportación ayuda a pagar ese tiempo de ensayo.",
+    support_cta: "Apoyar los primeros ensayos",
+    quantum_invite: "¿Te ha gustado Quantum Leap?",
+    quantum_invite_copy: "Mi próxima pieza se llama Tres Cuerpos. Puedes ayudarme a reunir a los bailarines para los primeros ensayos.",
     footer_privacy: 'Privacidad',
     footer_terms: 'Términos',
     legal_privacy_title: 'Privacidad',
@@ -2007,8 +2031,11 @@ const translations = {
     scroll: 'Scroll',
     footer_choreo: 'Choreograf · Oldenburg',
     support_title: 'Meine Arbeit unterstützen',
-    support_copy: 'Wenn dir eines meiner Stücke gefallen hat, kannst du mir mehr Zeit im Studio für neue Choreografien ermöglichen.',
-    support_cta: 'Einen Beitrag leisten',
+    support_head: "Mach die ersten Proben für Tres Cuerpos möglich",
+    support_copy: "In den ersten Proben für Tres Cuerpos möchte ich mit den Tänzerinnen und Tänzern etwas ausprobieren: Wenn jemand eine Formation verlässt, wie finden die anderen wieder ins Gleichgewicht? Dein Beitrag hilft, diese Probenzeit zu finanzieren.",
+    support_cta: "Die ersten Proben unterstützen",
+    quantum_invite: "Hat dir Quantum Leap gefallen?",
+    quantum_invite_copy: "Mein nächstes Stück heißt Tres Cuerpos. Du kannst mithelfen, die Tänzerinnen und Tänzer für die ersten Proben zusammenzubringen.",
     footer_privacy: 'Datenschutz',
     footer_terms: 'Bedingungen',
     legal_privacy_title: 'Datenschutz',
@@ -2127,8 +2154,11 @@ const translations = {
     scroll: 'Scorri',
     footer_choreo: 'Coreografo · Oldenburg',
     support_title: 'Sostieni il mio lavoro',
-    support_copy: 'Se ti è piaciuto un mio spettacolo, puoi aiutarmi a dedicare più tempo in sala alla creazione di nuove coreografie.',
-    support_cta: 'Dai un contributo',
+    support_head: "Sostieni le prime prove di Tres Cuerpos",
+    support_copy: "Nelle prime prove di Tres Cuerpos vorrei esplorare una domanda con i danzatori: quando qualcuno lascia una formazione, come ritrovano l’equilibrio gli altri? Il tuo contributo aiuta a finanziare queste ore di prova.",
+    support_cta: "Sostieni le prime prove",
+    quantum_invite: "Ti è piaciuto Quantum Leap?",
+    quantum_invite_copy: "Il mio prossimo lavoro si chiama Tres Cuerpos. Puoi aiutarmi a riunire i danzatori per le prime prove.",
     footer_privacy: 'Privacy',
     footer_terms: 'Termini',
     legal_privacy_title: 'Privacy',
