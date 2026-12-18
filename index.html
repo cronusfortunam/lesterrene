@@ -85,6 +85,15 @@ button,a,.work{touch-action:manipulation;-webkit-tap-highlight-color:transparent
 .lang-btn.active{border-bottom:1px solid rgba(240,237,232,.5);}
 .lang-sep{color:rgba(255,255,255,.12);font-size:.55rem;}
 
+/* JAPANESE LOCALE */
+.lang-btn[data-lang="ja"]{letter-spacing:0;white-space:nowrap;color:rgba(240,237,232,.72);}
+.lang-btn[data-lang="ja"].active{color:var(--white);}
+html[lang="ja"] body{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,"Noto Sans CJK JP",sans-serif;}
+html[lang="ja"] :is(.a-h,.co-h) em{font-style:normal;}
+html[lang="ja"] .co-h{font-size:clamp(2rem,4vw,4.4rem);line-height:1.25;}
+html[lang="ja"] :is(.hero-tag,.hero-role,.co-sub,.work-desc,.work-meta){line-break:strict;}
+html[lang="ja"] .work-meta{letter-spacing:.045em;}
+@media(max-width:700px){.lang-btn[data-lang="ja"]{font-size:.64rem;}}
 /* ACCESSIBILITY */
 .a11y-toggle{position:fixed;right:1.2rem;bottom:1.2rem;z-index:60;width:2.75rem;height:2.75rem;border:1px solid rgba(255,255,255,.18);border-radius:50%;background:rgba(0,0,0,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:rgba(240,237,232,.72);font-size:.82rem;letter-spacing:.08em;cursor:pointer;transition:color .2s,border-color .2s,background .2s;}
 .a11y-toggle:hover,.a11y-toggle[aria-expanded="true"]{color:var(--white);border-color:rgba(255,255,255,.42);background:rgba(20,20,20,.72);}
@@ -596,6 +605,8 @@ footer{padding:1.4rem 3.5rem;border-top:1px solid var(--line);display:grid;grid-
     <button class="lang-btn" data-lang="de" translate="no" aria-pressed="false">DE</button>
     <span class="lang-sep">·</span>
     <button class="lang-btn" data-lang="it" translate="no" aria-pressed="false">IT</button>
+    <span class="lang-sep">·</span>
+    <button class="lang-btn" data-lang="ja" lang="ja" translate="no" aria-pressed="false">日本語</button>
   </div>
 </nav>
 
@@ -2182,11 +2193,139 @@ const translations = {
     wp3: '"Immagini potenti — ogni movimento coreografato con precisione" — Ostsee Zeitung',
     wp4: '"Balletto catapultato nel prossimo millennio" — Radio Bremen',
     wp5: '"Molto fresco. Molto sorprendente. Assolutamente da vedere" — Radio Bremen, 2017',
+  },
+  ja: {
+    "nav_ideas": "エッセイ",
+    "nav_work": "作品",
+    "nav_about": "プロフィール",
+    "nav_collab": "共同制作者",
+    "nav_press": "プレス",
+    "nav_contact": "お問い合わせ",
+    "hero_tag": "ドイツ・オルデンブルクを拠点に、世界の舞台へ",
+    "hero_role": "キューバ出身、ドイツを拠点とするアーティスト。<br>演劇的な物語、力強い身体表現、鮮烈な舞台イメージを組み合わせたコンテンポラリーダンス作品を創作しています。",
+    "hero_nwz_date": "2026年6月4日",
+    "hero_nwz_label": "掲載記事",
+    "hero_nwz_title": "あらゆる芸術のための大学",
+    "hero_nwz_copy": "文化と教育、創作の場を分かち合うことから、オルデンブルクの未来を考えます。",
+    "hero_nwz_more": "記事を読む",
+    "hero_desc": "生々しさと詩情が交わるとき、身体は言葉になる。",
+    "hero_statement": "キューバ出身、ドイツを拠点とする振付家・ダンサー。劇場のためにコンテンポラリーダンスやフィジカルシアターの作品を創作しています。",
+    "hero_cta_works": "主な作品を見る",
+    "hero_cta_contact": "制作・協働のお問い合わせ",
+    "directors_label": "ご依頼・共同制作",
+    "directors_title": "新作の制作とコラボレーション",
+    "directors_copy": "ダンスカンパニーや劇場、インディペンデントな制作のために、コンテンポラリーダンス作品の振付や舞台の動きの演出を手がけます。",
+    "directors_item_1": "委嘱作品の振付",
+    "directors_item_2": "レパートリー作品の創作",
+    "directors_item_3": "ムーブメント・ディレクション",
+    "directors_item_4": "ワークショップ・指導",
+    "directors_cta_works": "作品を見る",
+    "directors_cta_contact": "お問い合わせ",
+    "ideas_label": "エッセイ",
+    "ideas_title": "執筆と発信",
+    "ideas_sub": "文化、都市、芸術を支える環境について考えます。",
+    "ideas_type": "NWZ · 50 Visionen für Oldenburg",
+    "ideas_feature_title": "あらゆる芸術のための大学",
+    "ideas_feature_sub": "ダンス、音楽、演劇、映画、デザイン、建築、美術が互いに刺激を与え合い、街の日常へと広がる。そんなオルデンブルクの未来を描きます。",
+    "ideas_quote": "「文化はぜいたく品ではなく、社会に欠かせない器官だ。」",
+    "ideas_date": "2026年6月4日掲載",
+    "ideas_read": "記事を読む",
+    "works_title": "主な振付作品",
+    "works_intro": "ダンスカンパニーやインディペンデントな舞台のために制作した、全幕のダンスシアターを含むオリジナル作品です。",
+    "theatre_label": "演劇作品",
+    "theatre_title": "演劇のための振付",
+    "theatre_intro": "自身の振付作品とは別に、演劇公演の中で手がけた振付や身体表現の仕事を紹介します。",
+    "theatre_momo_role": "振付・ムーブメント・ディレクション · 2024年",
+    "theatre_momo_credit": "演出：Katharina Birch",
+    "theatre_momo_desc": "Katharina Birch演出の舞台で、灰色の男たち、カメのカシオペイア、モモの動きを手がけました。",
+    "theatre_osten_role": "振付・動きの創作 · 2024年",
+    "theatre_osten_credit": "作・演出：Łukasz Ławicki",
+    "theatre_osten_desc": "Lucía Kowalska役のRebecca Seidelのために、高揚感に満ちた終幕の動きを創作しました。",
+    "theatre_trailer": "予告編",
+    "theatre_photos": "写真",
+    "theatre_profile": "プロフィール",
+    "theatre_source": "出典",
+    "theatre_open": "公演資料を見る",
+    "about_label": "略歴",
+    "about_title": "身体という<br><em>言葉</em>",
+    "about_p1": "レステル・レネは、ドイツのオルデンブルクを拠点とするキューバ出身の振付家・ダンサーです。コンテンポラリーダンス、フィジカルシアター、領域横断的なパフォーマンスを行き来しながら、葛藤や変容、集団の想像力を、身体を通じて繊細かつ詩的に表現します。文化についての執筆も行っています。",
+    "about_p2": "大人数のアンサンブルから親密なダンスシアターまで、動き、音楽、イメージ、ドラマトゥルギーが一体となる舞台をつくります。<strong>From the Lighthouse</strong>、<strong>Quantum Leap</strong>、<strong>Saturn Return</strong>、<strong>Casita</strong>などの作品で、恐れと勇気、アイデンティティと変化、親密さと社会の緊張を探っています。",
+    "about_p3": "創作と並行して、文化が公共の場で果たす役割について考え、執筆しています。Nordwest-Zeitung紙の連載<strong>50 Visionen für Oldenburg</strong>に寄稿し、ダンス、音楽、演劇、映画、デザイン、建築、美術が互いを豊かにし、街の日常につながる環境を提案しました。",
+    "about_p4": "キューバに生まれ、カマグエイ、マドリード、ドレスデンで学びました。<strong>パルッカ・ダンス大学</strong>で学び、<strong>フォーサイス・カンパニー</strong>で研鑽を積んだのち、2012年からドイツ北部を拠点に活動しています。",
+    "about_education": "学歴",
+    "about_art_history": "美術史",
+    "about_classical_ballet": "クラシックバレエ",
+    "about_notable": "主な活動歴",
+    "about_awards": "受賞歴",
+    "about_best_choreo": "最優秀振付賞",
+    "about_public_choice": "観客賞",
+    "about_festivals": "国際フェスティバル",
+    "collab_label": "共同制作者",
+    "collab_intro": "音楽、舞台美術、身体表現を通して、作品を共に形づくってきたアーティストたちです。",
+    "collab_ele_role": "人生のパートナー · 主要な共同制作者",
+    "collab_ele_note": "共同創作、振付助手、衣装デザイン、出演を担い、レステル・レネの創作と人生を支えてきた存在です。",
+    "collab_johann_role": "Secret Of Elements · 作曲",
+    "collab_johann_note": "2017年からの共同制作者。多くの作品にオリジナル楽曲を書き下ろし、観客とダンサーが舞台で感じる感情の流れを音楽で支えています。",
+    "collab_christian_role": "Bad Cube · アニメーション・舞台映像",
+    "collab_christian_note": "『Quantum Leap』と『Saturn Return』にアニメーションと映像で参加。投影によって舞台空間を広げました。",
+    "collab_franziska_role": "舞台美術 · 人形 · オブジェ",
+    "collab_franziska_note": "『Saturn Return』の舞台と造形を担当。舞台上で踊るように動き、作品の造形的な中心となる土星の環を制作しました。",
+    "collab_nastasia_role": "衣装デザイン",
+    "collab_nastasia_note": "レステル・レネの振付デビュー作の衣装を手がけ、その舞台の視覚的な個性を形づくりました。",
+    "collab_natalie_role": "振付助手",
+    "collab_natalie_note": "『Saturn Return』の振付助手として、創作から上演まで作品を支えました。",
+    "press_title": "ニュース・プレス",
+    "press_sub": "掲載記事と批評",
+    "news_label": "プレス",
+    "news_nwz_date": "2026年6月4日掲載",
+    "news_nwz_sub": "オルデンブルクの文化の未来について、レステル・レネがNWZ紙に寄稿した記事です。",
+    "news_more": "詳しく見る",
+    "news_read": "記事を読む",
+    "news_pdf": "PDF",
+    "news_status": "掲載済み",
+    "news_modal_k": "NWZ · 50 Visionen für Oldenburg",
+    "news_modal_title": "掲載記事",
+    "news_modal_text": "記事はNWZ紙のウェブサイトでお読みいただけます。",
+    "contact_sub": "振付のご依頼、共同制作、レジデンスのご相談を承ります。ドイツ国内外で活動しています。",
+    "watch_trailer": "予告編を見る",
+    "close": "閉じる",
+    "watch_yt": "YouTubeで見る",
+    "scroll": "スクロール",
+    "footer_choreo": "振付家 · オルデンブルク",
+    "support_title": "創作について",
+    "support_head": "スタジオでの『Tres Cuerpos』",
+    "support_copy": "『Tres Cuerpos』の最初のリハーサルでは、ダンサーたちと一つの問いを試したいと思っています。一人がフォーメーションを離れたとき、残った人たちはどうやってバランスを取り戻すのでしょうか。作品について詳しく知りたい方は、お気軽にご連絡ください。",
+    "support_cta": "『Tres Cuerpos』について問い合わせる",
+    "quantum_invite": "『Quantum Leap』はいかがでしたか？",
+    "quantum_invite_copy": "次回作は『Tres Cuerpos』です。作品について詳しく知りたい方は、お気軽にご連絡ください。",
+    "footer_privacy": "プライバシー",
+    "footer_terms": "利用条件",
+    "legal_privacy_title": "プライバシー",
+    "legal_privacy": "当サイトは、独自のアクセス解析、広告用Cookie、トラッキングピクセルを使用しません。外部動画は選択した場合にのみ読み込まれます。メールのリンクを押すとメールアプリが開きます。",
+    "legal_terms_title": "利用条件",
+    "legal_terms": "画像、動画、文章、振付資料はすべて保護されています。転載、公開、商用利用の際は事前に許可を得てください。",
+    "legal_imprint_title": "サイト運営者",
+    "legal_imprint": "Lester René González Álvarez · ドイツ・オルデンブルクを拠点とする振付家 · 連絡先：info@lesterrene.com",
+    "a11y_title": "アクセシビリティ",
+    "a11y_text": "文字を大きくする",
+    "a11y_contrast": "コントラストを上げる",
+    "a11y_motion": "アニメーションを減らす",
+    "press_q1": "海と風、そして迫り来る危険まで感じられる。印象的だ。",
+    "press_q2": "観客を引き込み、考えるきっかけを与える、興味深く挑戦的な動きの言語。",
+    "press_q3": "バレエを次の千年紀へと押し出した。時代とともに動くアンサンブルだ。",
+    "press_q4": "力強く鮮烈なイメージ。一つひとつの動きが精密に振り付けられている。",
+    "press_q5": "感嘆させると同時にユーモラスで、さまざまな感情が立ち現れる。",
+    "press_q6": "レステル・レネの振付でも、アンサンブルは見事な演技を見せる。すべてがかみ合っている。",
+    "wp1": "「レステル・レネの振付で、アンサンブルは見事な演技を見せる」― NWZ、2026年",
+    "wp2": "「感嘆させると同時にユーモラス」― NWZ、2023年",
+    "wp3": "「力強く鮮烈なイメージ。すべての動きが精密に振り付けられている」― Ostsee Zeitung",
+    "wp4": "「バレエを次の千年紀へ。時代とともに動くアンサンブル」― Radio Bremen",
+    "wp5": "「とても新鮮で、驚きに満ちている。必見」― Radio Bremen、2017年"
   }
 };
 
 let currentLang = 'en';
-const langOrder = ['en', 'es', 'de', 'it'];
+const langOrder = ['en', 'es', 'de', 'it', 'ja'];
 
 function reorderLangButtons(lang) {
   const sel = document.querySelector('.lang-sel');
@@ -2244,7 +2383,14 @@ function applyLang(lang) {
 
 document.querySelectorAll('.lang-btn').forEach(btn => {
   btn.addEventListener('click', () => {
-    applyLang(btn.dataset.lang);
+    const lang = btn.dataset.lang;
+    applyLang(lang);
+    const url = new URL(location.href);
+    if (lang === 'ja' || url.searchParams.has('lang')) {
+      if (lang === 'ja') url.searchParams.set('lang', lang);
+      else url.searchParams.delete('lang');
+      history.replaceState(history.state, '', url);
+    }
     btn.blur();
   });
 });
@@ -2290,6 +2436,7 @@ const heroQuotes = {
     '“Fanno emergere l’emozione attraverso il movimento dei corpi.” — NWZ',
     '“Un pezzo oscuro guidato dal fascio di un faro immaginario.” — Oldenburger Onlinezeitung',
   ],
+  ja: ["「とても新鮮で、驚きに満ちている。必見」― Radio Bremen","「一人ひとりの身体が、何度も一つの流れ、一つのかたちになる」― Tanznetz.de","「時代とともに動くアンサンブル」― Radio Bremen","「対立する二つの世界が、一つの調和へと向かう」― Kreiszeitung","「力強く鮮烈なイメージ」― Ostsee Zeitung","「豊かなダンスの語彙」― Radio Bremen","「身体の動きから感情を引き出している」― NWZ","「架空の灯台が放つ、回転する光に導かれる暗い作品」― Oldenburger Onlinezeitung"],
 };
 
 let heroQuoteIdx = 0;
@@ -2317,9 +2464,51 @@ function startHeroQuotes(lang) {
 
 startHeroQuotes(currentLang);
 
+
+const japaneseStaticText = {
+  "#collaborators h2": "創作を共にする人たち",
+  ".cb-link": "公式サイト",
+  ".co-h": "ご依頼・ご相談",
+  "#contact .cr-row:nth-child(1) .cr-k": "メール",
+  "#contact .cr-row:nth-child(3) .cr-k": "活動拠点",
+  "#contact .cr-row:nth-child(3) .cr-v": "ドイツ・オルデンブルク",
+  "#contact .cr-row:nth-child(4) .cr-k": "対応言語",
+  "#contact .cr-row:nth-child(4) .cr-v": "スペイン語・ドイツ語・英語・イタリア語",
+  "#support figcaption": "『Quantum Leap』 · BallettCompagnie Oldenburg、2019年",
+  "[data-work=\"casita\"] .work-meta": "theater hof/19、オルデンブルク · 振付・創作 · 2023年、2024年、2025年",
+  "[data-work=\"casita\"] .work-desc": "一緒に暮らす二人を描く、親密なダンスシアターのデュエット。遊び心のある動きからむき出しの身体表現まで、優しさ、衝突、和解をたどります。",
+  "[data-work=\"saturn\"] .work-meta": "Volkstheater Rostock · 振付 · 2020年・2022年",
+  "[data-work=\"saturn\"] .work-desc": "8人のダンサーによる全幕作品。人生で訪れる三度の「土星回帰」をめぐる宇宙的な旅。音楽：Johann Pätzold。",
+  "[data-work=\"quantum\"] .work-meta": "BallettCompagnie Oldenburg · 振付 · 2019年",
+  "[data-work=\"quantum\"] .work-desc": "13人のダンサーによるアンサンブル作品。アイデンティティの喪失と変容をたどり、対立する二つの世界が一つの調和へと向かいます。初演の音楽：Johann Pätzold。",
+  "[data-work=\"lighthouse\"] .work-meta": "BallettCompagnie Oldenburg · 振付デビュー作 · 2017年",
+  "[data-work=\"lighthouse\"] .work-desc": "7人のダンサーによる作品。警告と道しるべの象徴である灯台を通して、恐れ、集団のしなやかさ、自分自身を越える勇気を描きます。",
+  "[data-work=\"shockheaded\"] .work-meta": "Staatstheater Oldenburg · ムーブメント・ディレクション · 2026年",
+  "[data-work=\"shockheaded\"] .work-desc": "俳優のアンサンブルのために動きを振り付けた幻想的な音楽劇。怪奇趣味、ブラックユーモア、精密な身体表現が交錯します。"
+};
+const japaneseStaticNodes = Object.entries(japaneseStaticText).flatMap(([selector, label]) =>
+  Array.from(document.querySelectorAll(selector), el => ({el, label, original: Array.from(el.childNodes)}))
+);
+const japaneseStaticAttributes = [["#a11y-toggle","title","アクセシビリティ"],[".idea-visual","aria-label","NWZの記事を読む"],["#lb-close","aria-label","画像を閉じる"],["#lb-prev","aria-label","前の画像"],["#lb-next","aria-label","次の画像"]].flatMap(([selector, attr, label]) =>
+  Array.from(document.querySelectorAll(selector), el => ({el, attr, label, original: el.getAttribute(attr)}))
+);
+const originalPageTitle = document.title;
+function applyJapaneseDetails(active) {
+  japaneseStaticNodes.forEach(({el, label, original}) => {
+    if (active) el.textContent = label;
+    else if (!original.every((node, i) => el.childNodes[i] === node)) el.replaceChildren(...original);
+  });
+  japaneseStaticAttributes.forEach(({el, attr, label, original}) => {
+    if (active) el.setAttribute(attr, label);
+    else if (original !== null) el.setAttribute(attr, original);
+  });
+  document.title = active ? 'レステル・レネ｜振付家・ダンサー' : originalPageTitle;
+}
+
 const baseApplyLang = applyLang;
 applyLang = function(lang) {
   baseApplyLang(lang);
+  applyJapaneseDetails(currentLang === 'ja');
   heroQuoteIdx = 0;
   startHeroQuotes(lang);
 };
@@ -2327,7 +2516,9 @@ applyLang = function(lang) {
 const savedLang = (() => {
   try { return localStorage.getItem('lester-lang'); } catch(e) { return null; }
 })();
-if(savedLang && translations[savedLang]) applyLang(savedLang);
+const requestedLang = new URLSearchParams(location.search).get('lang');
+if (requestedLang && langOrder.includes(requestedLang)) applyLang(requestedLang);
+else if (savedLang && langOrder.includes(savedLang)) applyLang(savedLang);
 
 const yearEl = document.getElementById('year');
 if(yearEl) yearEl.textContent = new Date().getFullYear();
